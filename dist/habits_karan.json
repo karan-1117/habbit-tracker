@@ -1,0 +1,57 @@
+[
+  {
+    "habit": "reading",
+    "status": "\u2705 Done",
+    "date": "2025-08-12",
+    "category": "Study",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "cricket",
+    "status": "\u2705 Done",
+    "date": "2025-08-12",
+    "category": "Skill",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "sing",
+    "status": "\u2705 Done",
+    "date": "2025-08-12",
+    "category": "Skill",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "gym",
+    "status": "\u2705 Done",
+    "date": "2025-08-12",
+    "category": "Health",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "farm",
+    "status": "\u2705 Done",
+    "date": "2025-08-12",
+    "category": "Work",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  }
+]

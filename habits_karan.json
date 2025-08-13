@@ -1,0 +1,56 @@
+[
+  {
+    "habit": "cricket",
+    "status": "\u2705 Done",
+    "date": "2025-08-09",
+    "category": "Skill",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "writing",
+    "status": "\u2705 Done",
+    "date": "2025-08-09",
+    "category": "Study",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "sing",
+    "status": "\u2705 Done",
+    "date": "2025-08-09",
+    "category": "Skill",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "gym",
+    "status": "\u2705 Done",
+    "date": "2025-08-10",
+    "category": "Health",
+    "streak": 1,
+    "last_done_date": "2025-08-12",
+    "log": [
+      "2025-08-10",
+      "2025-08-12"
+    ]
+  },
+  {
+    "habit": "book reading",
+    "status": "Not Done",
+    "date": "2025-08-12",
+    "category": "Study",
+    "streak": 0,
+    "last_done_date": "",
+    "log": []
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "karan": {
+    "password": "88fa02909e8abb6f933440ae47c0b95fe823042b9d210a1da8ed05e0c9eab18c",
+    "questions": [
+      "What is your best friend's name?",
+      "What is the name of your first school?",
+      "What is the name of your first teacher?"
+    ],
+    "answers": [
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac",
+      "cf92a8b8df38072314095cca0512d26c8c22338a308876d6ed1d942e73c3dcc3",
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac"
+    ],
+    "xp": 50,
+    "level": 0,
+    "badges": []
+  },
+  "nayan": {
+    "password": "e17ebd7fdb57a7f84dd07a5003633f8831b573cb94c99a648a12194567eb63cc",
+    "questions": [
+      "What is your best friend's name?",
+      "What is the name of your first school?",
+      "What is the name of your first teacher?"
+    ],
+    "answers": [
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac",
+      "cf92a8b8df38072314095cca0512d26c8c22338a308876d6ed1d942e73c3dcc3",
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac"
+    ]
+  }
+}
