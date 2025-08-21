@@ -32,63 +32,84 @@ def start_app(username):
     FILE = get_habit_file(current_user)
     habits = load_habits(FILE)
 
+    # -------------------------
+    # Theme
+    # -------------------------
     ctk.set_appearance_mode("light")
     ctk.set_default_color_theme("blue")
     root = ctk.CTk()
     root.title("Habit Tracker")
-    root.geometry("800x550")
+    root.geometry("850x600")
 
-    # Show motivational quote
-    messagebox.showinfo("Daily Motivation", random.choice(QUOTES))
+    # -------------------------
+    # Daily motivational quote
+    # -------------------------
+    messagebox.showinfo("💡 Daily Motivation", random.choice(QUOTES))
 
+    # -------------------------
     # Variables
+    # -------------------------
     habit_var = ctk.StringVar()
     category_var = ctk.StringVar(value="Health")
     search_var = ctk.StringVar()
     progress_var = ctk.DoubleVar()
 
+    # -------------------------
     # Welcome label
-    welcome_label = ctk.CTkLabel(root, text=f"Welcome, {current_user}!",
-                                 font=ctk.CTkFont(size=16, weight="bold"))
+    # -------------------------
+    welcome_label = ctk.CTkLabel(
+        root,
+        text=f"👋 Welcome, {current_user}!",
+        font=ctk.CTkFont(size=16, weight="bold")
+    )
     welcome_label.pack(pady=5)
 
     xp, level, badges = get_user_stats(current_user)
-    stats_label = ctk.CTkLabel(root, text=f"XP: {xp} | Level: {level} | Badges: {', '.join(badges) if badges else 'None'}")
+    stats_label = ctk.CTkLabel(
+        root,
+        text=f"⭐ {xp} | 🏆 {level} | 🎖 {', '.join(badges) if badges else 'None'}"
+    )
     stats_label.pack(pady=2)
 
+    # -------------------------
     # Input frame
+    # -------------------------
     input_frame = ctk.CTkFrame(root)
     input_frame.pack(pady=10)
 
-    ctk.CTkLabel(input_frame, text="Enter Habit:").grid(row=0, column=0)
+    ctk.CTkLabel(input_frame, text="📝 Enter Habit:").grid(row=0, column=0)
     ctk.CTkEntry(input_frame, textvariable=habit_var, width=200).grid(row=0, column=1, padx=5)
-    ctk.CTkLabel(input_frame, text="Category:").grid(row=0, column=2)
+    ctk.CTkLabel(input_frame, text="📂 Category:").grid(row=0, column=2)
     ctk.CTkComboBox(input_frame, variable=category_var,
                     values=["Health", "Study", "Skill", "Work"]).grid(row=0, column=3)
-    ctk.CTkButton(input_frame, text="Add", command=add_habit).grid(row=0, column=4, padx=5)
+    ctk.CTkButton(input_frame, text="➕ Add", command=add_habit).grid(row=0, column=4, padx=5)
 
     # Search
-    ctk.CTkLabel(input_frame, text="Search:").grid(row=1, column=0, pady=5)
+    ctk.CTkLabel(input_frame, text="🔍 Search:").grid(row=1, column=0, pady=5)
     ctk.CTkEntry(input_frame, textvariable=search_var, width=200).grid(row=1, column=1, padx=5)
-    ctk.CTkButton(input_frame, text="Refresh", command=refresh_table).grid(row=1, column=2)
+    ctk.CTkButton(input_frame, text="🔄 Refresh", command=refresh_table).grid(row=1, column=2)
     search_var.trace_add("write", lambda *args: refresh_table())
 
+    # -------------------------
     # Table
+    # -------------------------
     tree = ttk.Treeview(root, columns=("Index", "Habit", "Status", "Date", "Category", "Streak"), show="headings")
     for col in tree["columns"]:
         tree.heading(col, text=col)
     tree.pack(fill="both", expand=True, padx=10, pady=10)
 
+    # -------------------------
     # Action buttons
+    # -------------------------
     from calendar_view import open_calendar
-
     action_frame = ctk.CTkFrame(root)
     action_frame.pack(pady=5)
-    ctk.CTkButton(action_frame, text="Mark Done", command=mark_done).grid(row=0, column=0, padx=5)
-    ctk.CTkButton(action_frame, text="Delete", command=delete_habit).grid(row=0, column=1, padx=5)
-    ctk.CTkButton(action_frame, text="Edit", command=edit_habit).grid(row=0, column=2, padx=5)
-    ctk.CTkButton(action_frame, text="Stats", command=show_stats).grid(row=0, column=3, padx=5)
-    ctk.CTkButton(action_frame, text="Logout", command=logout).grid(row=0, column=4, padx=5)
+
+    ctk.CTkButton(action_frame, text="✅ Mark Done", command=mark_done).grid(row=0, column=0, padx=5)
+    ctk.CTkButton(action_frame, text="🗑 Delete", command=delete_habit).grid(row=0, column=1, padx=5)
+    ctk.CTkButton(action_frame, text="✏️ Edit", command=edit_habit).grid(row=0, column=2, padx=5)
+    ctk.CTkButton(action_frame, text="📊 Stats", command=show_stats).grid(row=0, column=3, padx=5)
+    ctk.CTkButton(action_frame, text="🔓 Logout", command=logout).grid(row=0, column=4, padx=5)
     ctk.CTkButton(action_frame, text="📅 Calendar", command=lambda: open_calendar(current_user, habits)).grid(row=0, column=5, padx=5)
     ctk.CTkButton(action_frame, text="📊 Category Chart", command=lambda: show_category_pie_chart(habits)).grid(row=0, column=6, padx=5)
     ctk.CTkButton(action_frame, text="📈 Productivity", command=lambda: show_productivity_trend(habits)).grid(row=0, column=7, padx=5)
@@ -98,10 +119,12 @@ def start_app(username):
     theme_combo.grid(row=0, column=8, padx=5)
     theme_combo.set("Light")
 
+    # -------------------------
     # Progress bar
+    # -------------------------
     progress_frame = ctk.CTkFrame(root)
     progress_frame.pack(pady=5)
-    ctk.CTkLabel(progress_frame, text="Progress:").pack(side="left")
+    ctk.CTkLabel(progress_frame, text="📊 Progress:").pack(side="left")
     progress_label = ctk.CTkLabel(progress_frame, text="0%")
     progress_label.pack(side="left", padx=5)
     progressbar = ctk.CTkProgressBar(progress_frame, variable=progress_var, width=200)
@@ -112,6 +135,7 @@ def start_app(username):
 
     refresh_table()
     root.mainloop()
+
 
 def add_habit():
     global habits

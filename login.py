@@ -25,13 +25,21 @@ users = load_users()
 
 # ---------- Login UI ----------
 def login_page():
+    ctk.set_appearance_mode("dark")   # "light" | "dark" | "system"
+    ctk.set_default_color_theme("blue")  # "blue" | "green" | "dark-blue"
+
     login_win = ctk.CTk()
     login_win.title("Login")
-    WIDTH, HEIGHT = 360, 260
+    WIDTH, HEIGHT = 400, 300
     center_window(login_win, WIDTH, HEIGHT)
 
     login_win.grid_columnconfigure(0, weight=1)
     login_win.grid_columnconfigure(1, weight=2)
+
+    # Heading
+    ctk.CTkLabel(login_win, text="🔑 Habit Tracker Login", font=("Arial Rounded MT Bold", 20)).grid(
+        row=0, column=0, columnspan=2, pady=(15, 10)
+    )
 
     user_var = ctk.StringVar()
     pass_var = ctk.StringVar()
@@ -105,26 +113,29 @@ def login_page():
             messagebox.showerror("Failed", "Incorrect answers. Cannot reset password.")
 
     # Widgets
-    ctk.CTkLabel(login_win, text="Username:").grid(row=0, column=0, padx=12, pady=12, sticky="e")
-    ctk.CTkEntry(login_win, textvariable=user_var).grid(row=0, column=1, padx=12, pady=12, sticky="we")
+    ctk.CTkLabel(login_win, text="👤 Username:", font=("Arial", 14)).grid(row=1, column=0, padx=12, pady=12, sticky="e")
+    ctk.CTkEntry(login_win, textvariable=user_var, width=200, corner_radius=10).grid(row=1, column=1, padx=12, pady=12, sticky="we")
 
-    ctk.CTkLabel(login_win, text="Password:").grid(row=1, column=0, padx=12, pady=6, sticky="e")
-    pass_entry = ctk.CTkEntry(login_win, textvariable=pass_var, show="*")
-    pass_entry.grid(row=1, column=1, padx=12, pady=6, sticky="we")
+    ctk.CTkLabel(login_win, text="🔒 Password:", font=("Arial", 14)).grid(row=2, column=0, padx=12, pady=6, sticky="e")
+    pass_entry = ctk.CTkEntry(login_win, textvariable=pass_var, show="*", width=200, corner_radius=10)
+    pass_entry.grid(row=2, column=1, padx=12, pady=6, sticky="we")
 
     show_cb = ctk.CTkCheckBox(login_win, text="Show Password", variable=show_pass_var,
                               command=lambda: pass_entry.configure(show="" if show_pass_var.get() else "*"))
-    show_cb.grid(row=2, column=1, padx=12, pady=4, sticky="w")
+    show_cb.grid(row=3, column=1, padx=12, pady=4, sticky="w")
 
-    ctk.CTkButton(login_win, text="Login", command=try_login).grid(row=3, column=0, columnspan=2, pady=10, padx=12, sticky="we")
+    ctk.CTkButton(login_win, text="🚀 Login", command=try_login, fg_color="#4CAF50", hover_color="#45a049",
+                  corner_radius=12, font=("Arial", 15)).grid(row=4, column=0, columnspan=2, pady=15, padx=12, sticky="we")
 
-    btn_frame = ctk.CTkFrame(login_win)
-    btn_frame.grid(row=4, column=0, columnspan=2, pady=6, padx=12, sticky="we")
+    btn_frame = ctk.CTkFrame(login_win, fg_color="transparent")
+    btn_frame.grid(row=5, column=0, columnspan=2, pady=6, padx=12, sticky="we")
     btn_frame.grid_columnconfigure(0, weight=1)
     btn_frame.grid_columnconfigure(1, weight=1)
 
-    ctk.CTkButton(btn_frame, text="Register", command=open_register).grid(row=0, column=0, padx=6, sticky="we")
-    ctk.CTkButton(btn_frame, text="Forgot Password", command=forget_password).grid(row=0, column=1, padx=6, sticky="we")
+    ctk.CTkButton(btn_frame, text="📝 Register", command=open_register, fg_color="#2196F3", hover_color="#1976D2",
+                  corner_radius=12).grid(row=0, column=0, padx=6, sticky="we")
+    ctk.CTkButton(btn_frame, text="❓ Forgot Password", command=forget_password, fg_color="#f44336", hover_color="#c62828",
+                  corner_radius=12).grid(row=0, column=1, padx=6, sticky="we")
 
     login_win.mainloop()
 
@@ -132,11 +143,15 @@ def login_page():
 def register_page():
     reg_win = ctk.CTk()
     reg_win.title("Register")
-    WIDTH, HEIGHT = 420, 420
+    WIDTH, HEIGHT = 460, 480
     center_window(reg_win, WIDTH, HEIGHT)
 
     reg_win.grid_columnconfigure(0, weight=1)
     reg_win.grid_columnconfigure(1, weight=2)
+
+    ctk.CTkLabel(reg_win, text="🆕 Create Account", font=("Arial Rounded MT Bold", 20)).grid(
+        row=0, column=0, columnspan=2, pady=(15, 10)
+    )
 
     user_var = ctk.StringVar()
     pass_var = ctk.StringVar()
@@ -171,30 +186,32 @@ def register_page():
         login_page()
 
     # Widgets
-    ctk.CTkLabel(reg_win, text="Username:").grid(row=0, column=0, padx=12, pady=8, sticky="e")
-    ctk.CTkEntry(reg_win, textvariable=user_var).grid(row=0, column=1, padx=12, pady=8, sticky="we")
+    ctk.CTkLabel(reg_win, text="👤 Username:", font=("Arial", 14)).grid(row=1, column=0, padx=12, pady=8, sticky="e")
+    ctk.CTkEntry(reg_win, textvariable=user_var, corner_radius=10).grid(row=1, column=1, padx=12, pady=8, sticky="we")
 
-    ctk.CTkLabel(reg_win, text="Password:").grid(row=1, column=0, padx=12, pady=6, sticky="e")
-    pass_entry = ctk.CTkEntry(reg_win, textvariable=pass_var, show="*")
-    pass_entry.grid(row=1, column=1, padx=12, pady=6, sticky="we")
+    ctk.CTkLabel(reg_win, text="🔒 Password:", font=("Arial", 14)).grid(row=2, column=0, padx=12, pady=6, sticky="e")
+    pass_entry = ctk.CTkEntry(reg_win, textvariable=pass_var, show="*", corner_radius=10)
+    pass_entry.grid(row=2, column=1, padx=12, pady=6, sticky="we")
 
-    ctk.CTkLabel(reg_win, text="Confirm Password:").grid(row=2, column=0, padx=12, pady=6, sticky="e")
-    pass2_entry = ctk.CTkEntry(reg_win, textvariable=pass2_var, show="*")
-    pass2_entry.grid(row=2, column=1, padx=12, pady=6, sticky="we")
+    ctk.CTkLabel(reg_win, text="✅ Confirm Password:", font=("Arial", 14)).grid(row=3, column=0, padx=12, pady=6, sticky="e")
+    pass2_entry = ctk.CTkEntry(reg_win, textvariable=pass2_var, show="*", corner_radius=10)
+    pass2_entry.grid(row=3, column=1, padx=12, pady=6, sticky="we")
 
     show_cb = ctk.CTkCheckBox(reg_win, text="Show Passwords", variable=show_pass_var,
                               command=lambda: [pass_entry.configure(show="" if show_pass_var.get() else "*"),
                                                pass2_entry.configure(show="" if show_pass_var.get() else "*")])
-    show_cb.grid(row=3, column=1, padx=12, pady=4, sticky="w")
+    show_cb.grid(row=4, column=1, padx=12, pady=4, sticky="w")
 
-    base_row = 4
+    base_row = 5
     for i, q in enumerate(SECURITY_QUESTIONS):
-        ctk.CTkLabel(reg_win, text=q).grid(row=base_row + (i * 2), column=0, padx=12, pady=4, sticky="ne")
-        ctk.CTkEntry(reg_win, textvariable=a_vars[i]).grid(row=base_row + (i * 2), column=1, padx=12, pady=4, sticky="we")
+        ctk.CTkLabel(reg_win, text=q, font=("Arial", 13)).grid(row=base_row + (i * 2), column=0, padx=12, pady=4, sticky="ne")
+        ctk.CTkEntry(reg_win, textvariable=a_vars[i], corner_radius=10).grid(row=base_row + (i * 2), column=1, padx=12, pady=4, sticky="we")
 
-    ctk.CTkButton(reg_win, text="Register", command=do_register).grid(row=base_row + 6, column=0, columnspan=2, pady=14, padx=12, sticky="we")
+    ctk.CTkButton(reg_win, text="✅ Register", command=do_register, fg_color="#4CAF50", hover_color="#45a049",
+                  corner_radius=12, font=("Arial", 15)).grid(row=base_row + 6, column=0, columnspan=2, pady=20, padx=12, sticky="we")
 
     reg_win.mainloop()
 
 if __name__ == '__main__':
     login_page()
+

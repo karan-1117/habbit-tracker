@@ -1,17 +1,18 @@
 # theme_manager.py
 import customtkinter as ctk
 
-# उपलब्ध themes
+# 🎨 Available Themes (mode, color)
 THEMES = {
-    "Light": ("light", "blue"),
-    "Dark": ("dark", "green"),
-    "Blue": ("light", "dark-blue")
+    "🌙 Dark": ("dark", "green"),     # Dark Mode + Green Theme
+    "🌞 Light": ("light", "blue"),    # Light Mode + Blue Theme
+    
 }
 
-current_theme = "Light"
+# 🔄 Currently chosen Theme
+current_theme = "🌙 Dark"
 
-def apply_theme(theme_name):
-    """Apply selected theme."""
+def apply_theme(theme_name: str):
+    """✨ Apply the selected theme with style ✨"""
     global current_theme
     if theme_name in THEMES:
         mode, color = THEMES[theme_name]

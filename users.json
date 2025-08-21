@@ -11,7 +11,7 @@
       "cf92a8b8df38072314095cca0512d26c8c22338a308876d6ed1d942e73c3dcc3",
       "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac"
     ],
-    "xp": 40,
+    "xp": 70,
     "level": 0,
     "badges": []
   },
@@ -26,6 +26,19 @@
       "46ed260db5a4cb33871f0b308aae3e899602cd7f20c6841677e4079d8b9e5ec3",
       "7f5c3d7ba2f93ca6f9a3da243bf132b20249b40fc301a0252dc82d87d6d836e8",
       "0df5994d35b1eb148868a7b543276c903add6b62a4336a8683fb7b0d315bccb1"
+    ]
+  },
+  "ganesh": {
+    "password": "88fa02909e8abb6f933440ae47c0b95fe823042b9d210a1da8ed05e0c9eab18c",
+    "questions": [
+      "\ud83d\udc64 What is your best friend's name?",
+      "\ud83c\udfeb What is the name of your first school?",
+      "\ud83e\uddd1\u200d\ud83c\udfeb What is the name of your first teacher?"
+    ],
+    "answers": [
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac",
+      "cf92a8b8df38072314095cca0512d26c8c22338a308876d6ed1d942e73c3dcc3",
+      "2415f50d4aa44c1aeefdee019793fce717601a184ab1f140c0af1a03c2e4b8ac"
     ]
   }
 }
